@@ -99,11 +99,8 @@ header {
 }
 
 .mark {
-  background: var(--forest);
-  color: var(--on-forest);
-  font: italic 24px Georgia;
-  padding: 2px 9px;
-  border-radius: 6px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .workspace {
@@ -495,6 +492,11 @@ body.panels-hidden .listPanel {
 
   .toolbar, footer {
     padding: 8px;
+  }
+
+  .mark {
+    width: 40px;
+    height: 40px;
   }
 
   .brand {

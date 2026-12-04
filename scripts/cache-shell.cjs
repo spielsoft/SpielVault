@@ -8,10 +8,11 @@ function collect(relative) {
   for (const entry of fs.readdirSync(path.join(root,relative),{withFileTypes:true})) {
     const name = relative + '/' + entry.name;
     if (entry.isDirectory()) collect(name);
-    else if (/\.(?:js|css|woff2?|wasm)$/.test(name)) assets.push(name);
+    else if (/\.(?:js|css|woff2?|wasm|png)$/.test(name)) assets.push(name);
   }
 }
 collect('vendor');
+collect('icons');
 assets.sort();
 const template = fs.readFileSync(path.join(__dirname,'sw.template'),'utf8');
 const hash = crypto.createHash('sha256').update(template);

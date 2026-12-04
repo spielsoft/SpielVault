@@ -4,13 +4,6 @@ SpielVault is a SpielSoft note editor for local Obsidian folders and private
 GitHub vaults. Read [README.md](README.md) for the current editing, recovery,
 testing and hosting workflows. Update it when user-facing behavior changes.
 
-## Who Ian is
-
-How Ian wants agents to work with him is in his Profile,
-`/Users/ispielma/Documents/CV and profile information/Profile/`. Read its `README.md` and
-`preferences.md` before substantial work. Explain consequential design choices plainly;
-he is a physicist, not a software engineer.
-
 ## Maintaining the app
 
 - Keep one editor for both storage modes. Use Obsidian's default Live Preview
@@ -29,9 +22,8 @@ he is a physicist, not a software engineer.
 
 ## Boundary with the vault
 
-- Ian's vault lives at `~/Documents/Research Vault` and has its own
-  `AGENTS.md`. Do not read its notes, write to it or change its conventions
-  from this project. Tell Ian if a change needs to be made in that workspace.
+- Use synthetic vaults for development. Keep personal vault contents and
+  configuration outside this project.
 - Obsidian compatibility is a requirement, not a nicety. Anything SpielVault writes
   (note text, frontmatter, image names, embeds, attachment locations) must read and render
   in Obsidian with default settings exactly as if Obsidian had written it.

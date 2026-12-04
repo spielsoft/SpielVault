@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
 <title>SpielVault</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/spielvault-icon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/spielvault-icon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/spielvault-icon-square-180.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="editor.css">
 <link rel="stylesheet" href="media.css">
@@ -23,7 +26,7 @@
 </head>
 <body>
 <p id="offlineNotice" role="status" hidden></p>
-<header><span class="brand"><span class="mark" aria-hidden="true">S</span>SpielVault</span><button id="vaultButton">Open vault</button><span id="destination"></span><a class="capture-link" href="capture.html">Photo capture</a></header>
+<header><span class="brand"><img class="mark" src="icons/spielvault-icon-64.png" width="48" height="48" alt="">SpielVault</span><button id="vaultButton">Open vault</button><span id="destination"></span><a class="capture-link" href="capture.html">Photo capture</a></header>
 <div class="workspace">
 <aside aria-label="Vault navigation">
 <div class="search"><input id="search" type="search" placeholder="Search vault" aria-label="Search vault"></div>

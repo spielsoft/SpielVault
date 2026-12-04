@@ -57,6 +57,8 @@ does those things, and a web editor cannot do that safely. Use Obsidian for them
 ## Getting started
 
 Choose one of three ways to run SpielVault. All three run the same app.
+The SpielVault magpie icon identifies the editor and camera browser tabs and
+saved home-screen bookmarks.
 
 ### Use the hosted editor (no installation)
 
@@ -231,15 +233,15 @@ contacting any other server.
 
 ## Saving and recovery
 
-Every edit is first written to the browser's storage on this device. Then:
+SpielVault queues a browser-storage write as you type. Once that write completes,
+the draft can be recovered after a reload. Saving to the vault happens separately:
 
 - **A local folder** is saved about a second after an edit.
 - **A GitHub vault** is saved a minute after the first unsaved edit, and whenever
   you switch notes, hide the tab, press Cmd-S (Ctrl-S), or choose **Save note**.
-  GitHub allows an account about 500 writes an hour, and each save takes three,
-  so SpielVault does not save more often. If GitHub asks SpielVault to wait, the
+  This interval limits the number of GitHub API writes while you type. If GitHub asks SpielVault to wait, the
   open page retries once the time GitHub gives has passed.
-- **One commit per sitting.** Saves made in a row by SpielVault become a single
+- **Consecutive GitHub saves share a commit.** Saves made in a row by SpielVault become a single
   commit: each save replaces SpielVault's previous commit at the tip of the
   branch, and the commit message lists every file saved. A commit from anywhere
   else (Obsidian, git, the GitHub website) ends the run and is never changed, so
@@ -279,7 +281,7 @@ Open the camera page on your phone and connect it to the same GitHub vault as th
 laptop. Tap the shutter to take a photo.
 
 - **Queued first.** Each photo is stored on the phone before any upload, and
-  uploads retry until they succeed. A weak signal never costs a photo.
+  queued photos can be retried when the connection returns.
 - **Into the note.** Photos uploaded while a note is open on the laptop appear in
   a tray under it. Clicking one inserts its embed at the cursor.
 - **Never inserted?** A photo you don't insert stays in the attachment folder.
