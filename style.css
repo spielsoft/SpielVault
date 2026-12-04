@@ -1,0 +1,543 @@
+:root {
+  color-scheme: light dark;
+  --ink: #222e2a;
+  --dim: #596b61;
+  --line: #d6dcd2;
+  --forest: #29523c;
+  --forest-hover: #396b4c;
+  --on-forest: white;
+  --wash: #e3eadf;
+  --paper: #fffef9;
+  --panel: #f4f6ee;
+  --list: #fafbf6;
+  --code: #f1f3ed;
+  --selected: #1d462d;
+  --highlight: #fff3a3;
+  --error: #8a3928;
+  --focus: #497651;
+  font: 15px "Source Sans 3", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* Dark colors when the system uses dark mode, as Obsidian's default theme does. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #dfe4e0;
+    --dim: #9aa8a0;
+    --line: #3a443f;
+    --forest: #8cc7a1;
+    --forest-hover: #a4d6b5;
+    --on-forest: #10231a;
+    --wash: #2b3a32;
+    --paper: #1e2220;
+    --panel: #252a27;
+    --list: #222724;
+    --code: #2a302c;
+    --selected: #cfe8d7;
+    --highlight: #5c5220;
+    --error: #f0a18e;
+    --focus: #8cc7a1;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none!important;
+}
+
+body {
+  margin: 0;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 5px;
+  padding: .42rem .7rem;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+button:hover:enabled, button[aria-pressed=true] {
+  background: var(--wash);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 26px Georgia, serif;
+  letter-spacing: -1px;
+}
+
+.mark {
+  background: var(--forest);
+  color: var(--on-forest);
+  font: italic 24px Georgia;
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(170px, 19%) minmax(170px, 21%) 1fr;
+  height: calc(100dvh - 64px);
+}
+
+aside, .listPanel {
+  overflow: auto;
+  border-right: 1px solid var(--line);
+}
+
+aside {
+  background: var(--panel);
+  padding: 20px 14px;
+}
+
+.listPanel {
+  padding: 20px 12px;
+  background: var(--list);
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin: 8px 0 12px;
+}
+
+.section h2 {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--dim);
+  font-size: .73rem;
+}
+
+.section button {
+  font-size: .82rem;
+}
+
+.search {
+  margin: 0 0 22px;
+}
+
+input, select {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  padding: .55rem .65rem;
+  width: 100%;
+}
+
+.all, .item, .folder {
+  width: 100%;
+  text-align: left;
+  border: 0;
+}
+
+.all {
+  margin-bottom: 20px;
+}
+
+.selected {
+  background: var(--wash);
+  color: var(--selected);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.row button {
+  border: 0;
+}
+
+.row .expand, .row .plus {
+  padding: .3rem;
+  width: 26px;
+  flex-shrink: 0;
+}
+
+.row .folder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: .4rem 0;
+}
+
+.children {
+  padding-left: 13px;
+}
+
+.item {
+  display: block;
+  padding: .65rem .55rem;
+}
+
+.item strong, .item small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.item small, #count, #destination, #breadcrumb, #status, .hint, #localHint {
+  color: var(--dim);
+  font-size: .85rem;
+}
+
+.item small {
+  margin-top: .22rem;
+}
+
+.item strong {
+  font-weight: 550;
+}
+
+.item .snippet {
+  display: block;
+  margin-top: .3rem;
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+
+.item .snippet mark {
+  background: var(--highlight);
+  color: inherit;
+}
+
+.hint {
+  padding: 0 .5rem;
+}
+
+main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.toolbar, footer {
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toolbar {
+  border-bottom: 1px solid var(--line);
+}
+
+.views, .steps {
+  white-space: nowrap;
+}
+
+.steps button {
+  padding-inline: .55rem;
+}
+
+#breadcrumb {
+  flex: 1;
+}
+
+.views button {
+  font-size: .83rem;
+}
+
+.paper {
+  margin: 0 auto;
+  max-width: 860px;
+  width: 100%;
+  padding: clamp(18px, 4vw, 65px);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+h1 {
+  font: normal clamp(1.9rem, 3vw, 3rem)/1.15 Georgia, serif;
+  letter-spacing: -.045em;
+  margin: 0 0 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+textarea, #preview {
+  font: 17px/1.65 Georgia, serif;
+  width: 100%;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+
+textarea {
+  padding: 0;
+  border: 0;
+  resize: none;
+  flex: 1;
+  min-height: 120px;
+}
+
+textarea:focus {
+  outline: none;
+}
+
+#preview h2, #preview h3, #preview h4, #preview p {
+  margin: .4em 0;
+}
+
+.link {
+  border: 0;
+  border-bottom: 1px dotted var(--forest);
+  padding: 0;
+  color: var(--forest);
+  border-radius: 0;
+  font: inherit;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+}
+
+#save, #createSubmit, #githubForm button {
+  background: var(--forest);
+  color: var(--on-forest);
+}
+
+#save:hover:enabled {
+  background: var(--forest-hover);
+}
+
+#suggestions, #conflict {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 8px;
+  overflow: auto;
+  max-height: 28vh;
+}
+
+/* Link suggestions open at the cursor (placed by app.js). */
+#suggestions {
+  position: fixed;
+  z-index: 20;
+  min-width: 14rem;
+  max-width: min(28rem, calc(100vw - 16px));
+  max-height: 240px;
+  padding: 4px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 15%);
+}
+
+#suggestions button {
+  display: block;
+  text-align: left;
+  border: 0;
+  width: 100%;
+}
+
+#suggestions small {
+  display: block;
+  color: var(--dim);
+  font-size: .8em;
+}
+
+#list .item.highlighted {
+  outline: 2px solid var(--forest);
+  outline-offset: -2px;
+}
+
+#conflict pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#conflict h2 {
+  font-size: 1rem;
+}
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  width: min(390px, 95vw);
+  padding: 25px;
+}
+
+dialog::backdrop {
+  background: #1d2e2350;
+}
+
+dialog h2 {
+  font: 28px Georgia;
+  margin: 0 0 20px;
+}
+
+.close {
+  float: right;
+  border: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+dialog label {
+  display: block;
+  margin: 10px 0;
+}
+
+dialog input, dialog select {
+  margin-top: 4px;
+}
+
+dialog form button {
+  margin-top: 8px;
+}
+
+#githubForm {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+
+#vaultError, #createError {
+  color: var(--error);
+}
+
+/* The side panels can be hidden, leaving the note the whole width. */
+.panels {
+  border: 0;
+  background: none;
+  font-size: 1.1rem;
+  padding: 2px 6px;
+}
+
+body.panels-hidden .workspace {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+body.panels-hidden aside,
+body.panels-hidden .listPanel {
+  display: none;
+}
+
+.addProperties {
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font-size: .85rem;
+  padding: 0;
+  margin: 0 0 .8rem;
+}
+
+@media (max-width: 750px) {
+  #destination {
+    display: none;
+  }
+
+  .workspace {
+    grid-template-columns: 142px 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  aside {
+    grid-row: 1/3;
+    padding: 10px 5px;
+  }
+
+  .listPanel {
+    max-height: 155px;
+    border-bottom: 1px solid var(--line);
+    padding: 6px;
+  }
+
+  .listPanel .section {
+    margin: 0;
+  }
+
+  .paper {
+    padding: 18px;
+  }
+
+  header {
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .toolbar, footer {
+    padding: 8px;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+}
+
+.capture-link {
+  margin-left: auto;
+  color: var(--forest);
+  font-size: .85rem;
+}
+#sample, #disconnect { margin-top: 16px; }
+
+dialog .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+.checkbox-label input {
+  width: auto;
+  margin: 0;
+}
+
+/* Obsidian properties (frontmatter), edited as YAML. */
+#properties {
+  margin: 0 0 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .4rem;
+  color: var(--dim);
+  font-size: .9rem;
+}
+
+#properties summary {
+  cursor: pointer;
+}
+
+#properties textarea {
+  font: 14px/1.5 ui-monospace, Menlo, monospace;
+  color: var(--ink);
+  flex: none;
+  min-height: 4.5em;
+  margin-top: .4rem;
+  resize: vertical;
+}

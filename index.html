@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+<title>SpielVault</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="media.css">
+<script src="offline.js" defer></script>
+<script src="vault-common.js" defer></script>
+<script src="workspace.js" defer></script>
+<script src="notebook.js" defer></script>
+<script src="sample-vault.js" defer></script>
+<script src="vendor/editor.js" defer></script>
+<script src="media.js" defer></script>
+<script src="photo-queue.js" defer></script>
+<script src="file-mode.js" defer></script>
+<script src="github-mode.js" defer></script>
+<script src="github-login.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<p id="offlineNotice" role="status" hidden></p>
+<header><span class="brand"><span class="mark" aria-hidden="true">S</span>SpielVault</span><button id="vaultButton">Open vault</button><span id="destination"></span><a class="capture-link" href="capture.html">Photo capture</a></header>
+<div class="workspace">
+<aside aria-label="Vault navigation">
+<div class="search"><input id="search" type="search" placeholder="Search vault" aria-label="Search vault"></div>
+<div class="section"><h2>Files</h2><button id="newNote" disabled>+ New note</button></div>
+<button id="allNotes" class="all selected">All notes</button>
+<div class="section"><h2>Folders</h2><button id="newFolder" aria-label="New folder" disabled>+</button></div>
+<nav id="tree" aria-label="Folders"></nav>
+</aside>
+<section class="listPanel" aria-label="Notes"><div class="section"><h2 id="listTitle">All notes</h2><span id="count"></span></div><div id="list"></div></section>
+<main>
+<div class="toolbar"><button id="panels" class="panels" aria-label="Hide side panels" aria-pressed="false" title="Hide or show the side panels">☰</button><span class="steps"><button id="back" aria-label="Navigate back" title="Navigate back (⌘[)" disabled>←</button><button id="forward" aria-label="Navigate forward" title="Navigate forward (⌘])" disabled>→</button></span><span id="breadcrumb">Editor</span><div class="views"><button id="edit" aria-pressed="true" disabled>Editing view</button><button id="read" aria-pressed="false" disabled>Reading view</button></div></div>
+<div class="paper">
+<h1 id="title">Open a vault</h1>
+<p id="empty">Choose a vault to start writing.</p>
+<button id="addProperties" class="addProperties" hidden>Add properties</button><details id="properties" hidden><summary id="propertiesSummary">Properties</summary><textarea id="frontmatter" spellcheck="false" autocapitalize="none" aria-label="Note properties in YAML"></textarea></details>
+<textarea id="editor" aria-label="Note body" spellcheck="true" hidden></textarea>
+<div id="preview" hidden></div><div id="suggestions" aria-label="Link suggestions" hidden></div>
+<section id="conflict" hidden><h2>Vault version</h2><pre id="otherVersion"></pre><button id="saveCopy">Save my draft as a new note</button></section>
+</div>
+<div id="media"></div>
+<footer><span id="status" role="status"></span><button id="save" disabled>Save note</button></footer>
+</main>
+</div>
+<dialog id="vaultDialog"><button class="close" data-close="vaultDialog" aria-label="Close">×</button><h2>Open vault</h2>
+<button id="openLocal">Open folder as vault</button><p id="localHint"></p>
+<form id="githubForm">
+  <h3>Private GitHub vault</h3>
+  <label>Repository<input id="repository" placeholder="owner/repository" autocapitalize="none" spellcheck="false" required></label>
+  <label>Fine-grained access token<input id="githubToken" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+  <label class="checkbox-label"><input type="checkbox" id="rememberGitHub"> Remember token in this browser</label>
+  <p class="hint"><a id="createToken" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a token on GitHub</a>. Choose only your vault repository and grant Contents read and write access.</p>
+  <button type="submit">Connect repository</button>
+</form><button type="button" id="sample">Try the sample vault</button> <button id="disconnect" hidden>Disconnect this vault</button><p role="status" id="vaultError"></p></dialog>
+<dialog id="createDialog"><button class="close" data-close="createDialog" aria-label="Close">×</button><h2 id="createTitle">New note</h2>
+<form id="createForm"><label>Folder<select id="parentPath"></select></label><label id="templateLabel" hidden>Template<select id="template"></select></label><label>Name<input id="name" required autocomplete="off"></label><p role="status" id="createError"></p><button id="createSubmit" type="submit">Create</button></form></dialog>
+<dialog id="folderDialog"><button class="close" data-close="folderDialog" aria-label="Close">×</button><h2 id="folderTitle"></h2><button id="folderNote">New note</button> <button id="folderChild">New folder</button></dialog>
+</body></html>

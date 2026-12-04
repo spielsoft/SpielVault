@@ -1,0 +1,2 @@
+# Keep the test vault byte for byte, including its CRLF and BOM notes.
+test-vault/** -text

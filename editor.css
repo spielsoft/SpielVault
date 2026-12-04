@@ -1,0 +1,245 @@
+.sv-source {
+  display: none !important;
+}
+
+.sv-editor {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 6rem;
+  overflow: hidden;
+}
+
+.sv-editor .cm-editor {
+  width: 100%;
+  height: 100%;
+  font: 17px/1.65 Georgia, serif;
+  color: var(--ink);
+}
+
+.sv-editor .cm-focused {
+  outline: none;
+}
+
+.sv-editor .cm-scroller {
+  overflow: auto;
+  font: inherit;
+}
+
+.sv-editor .cm-content,
+.sv-editor .cm-line {
+  padding: 0;
+}
+
+.sv-editor .cm-content {
+  min-height: 100%;
+  caret-color: var(--forest);
+  tab-size: 4;
+}
+
+/* List markers and quote bars drawn while editing inside a list or quote. */
+.sv-bullet {
+  display: inline-block;
+  width: 1.2em;
+  color: var(--forest);
+}
+
+.sv-editor .sv-task-box {
+  width: auto;
+  padding: 0;
+  margin: 0 .45em 0 .1em;
+  vertical-align: -1px;
+}
+
+.sv-task-done {
+  text-decoration: line-through;
+  color: var(--dim);
+}
+
+.sv-quote-line {
+  border-left: 3px solid var(--line);
+  padding-left: .8em !important;
+}
+
+.sv-heading {
+  font-size: 1.3em;
+  font-weight: 600;
+}
+
+.sv-markdown {
+  overflow-wrap: anywhere;
+}
+
+#preview.sv-markdown,
+.sv-markdown.sv-block {
+  white-space: normal;
+}
+
+.sv-markdown p,
+.sv-markdown ul,
+.sv-markdown ol,
+.sv-markdown pre,
+.sv-markdown blockquote,
+.sv-markdown table {
+  margin: .45em 0;
+}
+
+.sv-block > :first-child {
+  margin-top: 0;
+}
+
+.sv-block > :last-child {
+  margin-bottom: 0;
+}
+
+.sv-markdown a,
+.sv-markdown .link {
+  color: var(--forest);
+}
+
+.sv-markdown blockquote {
+  padding-left: 1em;
+  border-left: 3px solid var(--line);
+  color: var(--dim);
+}
+
+.sv-markdown pre {
+  overflow: auto;
+  white-space: pre;
+  padding: .8em;
+  background: var(--code);
+}
+
+.sv-markdown code {
+  font: .9em/1.45 ui-monospace, monospace;
+  background: var(--code);
+}
+
+.sv-markdown table {
+  border-collapse: collapse;
+}
+
+.sv-markdown td,
+.sv-markdown th {
+  padding: .2em .65em;
+  border: 1px solid var(--line);
+}
+
+.sv-markdown .sv-task {
+  list-style-type: none;
+}
+
+/* As in Obsidian, blank lines between list items add no space, and nested
+   lists add none either. The blank lines stay in the file. */
+.sv-markdown li > p,
+#preview li > p,
+.sv-markdown li > ul,
+.sv-markdown li > ol {
+  margin: 0;
+}
+
+.sv-markdown .sv-task input {
+  width: auto;
+  margin: 0 .5em 0 0;
+}
+
+.sv-markdown img {
+  max-width: 100%;
+  height: auto;
+}
+
+.sv-equation mjx-container {
+  display: inline-block;
+}
+
+.sv-equation.display,
+.sv-equation.display mjx-container {
+  display: block;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.sv-equation svg {
+  max-width: none;
+}
+
+/* Obsidian callouts: a tinted box with a colored title. */
+.sv-markdown .callout {
+  --callout: 8 109 221;
+  margin: .6em 0;
+  padding: .55em .9em;
+  border-radius: 4px;
+  background: rgb(var(--callout) / 10%);
+  border-left: 3px solid rgb(var(--callout) / 70%);
+}
+.sv-markdown .callout[data-color="cyan"] { --callout: 0 140 160; }
+.sv-markdown .callout[data-color="green"] { --callout: 8 140 60; }
+.sv-markdown .callout[data-color="yellow"] { --callout: 190 130 0; }
+.sv-markdown .callout[data-color="orange"] { --callout: 220 110 10; }
+.sv-markdown .callout[data-color="red"] { --callout: 205 40 50; }
+.sv-markdown .callout[data-color="purple"] { --callout: 120 80 200; }
+.sv-markdown .callout[data-color="gray"] { --callout: 110 110 110; }
+.sv-markdown .callout-title {
+  font-weight: 600;
+  color: rgb(var(--callout));
+}
+.sv-markdown summary.callout-title {
+  cursor: pointer;
+}
+.sv-markdown .callout-content > :first-child { margin-top: .3em; }
+.sv-markdown .callout-content > :last-child { margin-bottom: 0; }
+
+/* Embedded notes: read-only, framed, with a link to the note. */
+.sv-markdown .sv-embed {
+  display: block;
+  margin: .5em 0;
+  padding: .3em 0 .3em .9em;
+  border-left: 3px solid var(--line);
+}
+.sv-markdown .sv-embed-title {
+  font-size: .85em;
+}
+.sv-markdown .sv-embed.missing p {
+  color: var(--dim);
+  font-style: italic;
+}
+
+/* Tags as pills, missing-note links dimmed, comments and block IDs muted. */
+.sv-markdown .tag {
+  border: 0;
+  border-radius: 1em;
+  padding: 0 .5em;
+  background: var(--wash);
+  color: var(--forest);
+  font: inherit;
+  font-size: .9em;
+}
+.sv-markdown .link.missing {
+  opacity: .6;
+}
+.sv-comment {
+  color: var(--dim);
+  opacity: .7;
+  white-space: pre-wrap;
+}
+.sv-block-id {
+  color: var(--dim);
+  font-size: .75em;
+  vertical-align: super;
+}
+.sv-markdown .sv-task-label.done {
+  text-decoration: line-through;
+  color: var(--dim);
+}
+.sv-markdown mark,
+.sv-inline mark {
+  background: var(--highlight);
+  color: inherit;
+}
+
+.sv-markdown .footnote-ref {
+  font-size: .75em;
+}
+.sv-markdown .footnotes {
+  font-size: .9em;
+  color: var(--dim);
+}

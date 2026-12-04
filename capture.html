@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161e25">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src https://api.github.com; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Camera · SpielVault</title>
+<link rel="stylesheet" href="media.css">
+<script src="vault-common.js" defer></script>
+<script src="github-mode.js" defer></script>
+<script src="github-login.js" defer></script>
+<script src="workspace.js" defer></script>
+<script src="sample-vault.js" defer></script>
+<script src="media.js" defer></script>
+<script src="photo-queue.js" defer></script>
+<script src="capture.js" defer></script>
+<script src="offline.js" defer></script>
+</head>
+<body class="capturePage">
+<main>
+<p id="offlineNotice" role="status" hidden></p>
+<form id="connect">
+  <h1>Connect camera</h1>
+  <p>Choose the same private repository as the laptop.</p>
+  <label>Private repository<input id="repository" placeholder="owner/repository" autocapitalize="none" spellcheck="false" required></label>
+  <label>Fine-grained access token<input id="token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+  <details><summary>Set up GitHub access</summary>
+    <p>On GitHub, choose <strong>Only select repositories</strong>, select this vault, and grant Contents read and write. Copy the generated token into the field above.</p>
+    <a id="tokenSetup" href="https://github.com/settings/personal-access-tokens/new?name=SpielVault&amp;contents=write&amp;expires_in=30" target="_blank" rel="noopener noreferrer">Create token on GitHub</a>
+  </details>
+  <label class="remember"><input id="remember" type="checkbox"> Remember access on this device</label>
+  <button type="submit">Open camera</button>
+  <button id="demo" type="button">Use sample on this device</button>
+</form>
+<section id="camera" hidden aria-label="Camera">
+  <video id="live" autoplay muted playsinline></video>
+  <div class="cameraControls">
+    <button id="shutter" type="button" aria-label="Take photo">Take photo</button>
+    <input id="nativeCamera" type="file" accept="image/*,.heic,.heif" capture="environment" hidden>
+    <button id="choose" type="button">Choose image</button>
+    <input id="library" type="file" accept="image/*,.heic,.heif" multiple hidden>
+  </div>
+  <label id="noteChoice" class="noteChoice" hidden>Photos for<select id="note"></select></label>
+  <div class="cameraDestination"><span id="destination"></span><button type="button" id="change">Change vault</button><button type="button" id="forget" hidden>Forget access</button></div>
+</section>
+<p id="cameraStatus" role="status" aria-live="polite"></p>
+</main>
+</body></html>

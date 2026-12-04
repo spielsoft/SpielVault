@@ -1,8 +1,8 @@
 # SpielVault
 
-A static, backend-free web editor for Ian Spielman's Research Vault, an Obsidian vault
-kept in a private GitHub repository. A SpielSoft project. `SPECIFICATION.md` is the source
-of truth for what to build; read it before any design or code change.
+SpielVault is a SpielSoft note editor for local Obsidian folders and private
+GitHub vaults. Read [README.md](README.md) for the current editing, recovery,
+testing and hosting workflows. Update it when user-facing behavior changes.
 
 ## Who Ian is
 
@@ -11,24 +11,27 @@ How Ian wants agents to work with him is in his Profile,
 `preferences.md` before substantial work. Explain consequential design choices plainly;
 he is a physicist, not a software engineer.
 
-## Keeping the specification current
+## Maintaining the app
 
-- When a design decision is made or changed, edit `SPECIFICATION.md` so it states the
-  design as it now stands. Do not append changelogs or amendment sections; git carries
-  the history.
-- Resolve an open question by moving its answer into the body of the specification and
-  deleting the question.
-- MVP scope is what the specification lists under "MVP requirements." Items under
-  "Beyond MVP" wait until Ian asks for them.
+- Keep one editor for both storage modes. Use Obsidian's default Live Preview
+  as the reference for supported Markdown. Preserve existing frontmatter and
+  both versions of a note when a save conflicts.
+- A note should look right in SpielVault and look right in Obsidian. "Right"
+  may differ slightly between the two. Treat Obsidian as a guide to what
+  correct looks like, not a design to copy: a rendering issue matters when the
+  note looks wrong in SpielVault, not merely because it differs from Obsidian.
+- Keep local launch working directly from `index.html`. Development and tests
+  must also run without a local server. GitHub access uses the vault owner's
+  resources and credentials.
+- After changing runtime assets, run `npm run build` and `npm test`. Commit
+  updated bundles and the generated offline shell with their sources. GitHub
+  Pages packages those committed assets.
 
 ## Boundary with the vault
 
-- This repository holds app code and documentation only. The vault itself lives at
-  `~/Documents/Research Vault` and is maintained from Claude Code sessions under the
-  vault's own `AGENTS.md`.
-- Do not read notes from, write to, or change the conventions of the vault from this
-  project. Where SpielVault needs a vault-side change (see "Changes needed in the vault's
-  own rules" in the specification), record the need in the specification and tell Ian.
+- Ian's vault lives at `~/Documents/Research Vault` and has its own
+  `AGENTS.md`. Do not read its notes, write to it or change its conventions
+  from this project. Tell Ian if a change needs to be made in that workspace.
 - Obsidian compatibility is a requirement, not a nicety. Anything SpielVault writes
   (note text, frontmatter, image names, embeds, attachment locations) must read and render
   in Obsidian with default settings exactly as if Obsidian had written it.
@@ -42,6 +45,8 @@ The remote, `spielsoft/SpielVault`, is public.
 - Develop and test against a throwaway test repository, never the real vault repository,
   unless Ian says otherwise.
 - Pushing publishes. Push only when Ian asks.
+- Whether Pages runs from the app repository or a vault repository, deploy
+  only the packaged public app. Keep vault files out of the Pages artifact.
 
 ## Security
 

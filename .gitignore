@@ -1,1 +1,6 @@
 .DS_Store
+node_modules/
+dist/
+# Obsidian rewrites these whenever the test vault is open.
+test-vault/.obsidian/workspace*.json
+test-vault/.trash/

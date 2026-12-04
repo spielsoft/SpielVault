@@ -1,0 +1,36 @@
+.photoTray { display: flex; gap: .45rem; overflow-x: auto; }
+.photoTray button { padding: .16rem; background: transparent; }
+.photoTray img { display: block; width: 4.8rem; height: 3.6rem; object-fit: cover; border-radius: .18rem; }
+/* The capture page follows the system's light or dark appearance, as the editor does.
+   The viewfinder stays dark in both. */
+.capturePage {
+  color-scheme: light dark;
+  --capture-page: #fffef9; --capture-ink: #222e2a; --capture-dim: #596b61; --capture-line: #b9c3bb;
+  --capture-button: #eef2ea; --capture-accent: #29523c; --capture-on-accent: #ffffff;
+  margin: 0; background: var(--capture-page); color: var(--capture-ink); font: 1rem/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  .capturePage {
+    --capture-page: #141d24; --capture-ink: #f3f5f4; --capture-dim: #cde3dc; --capture-line: #879692;
+    --capture-button: #25313b; --capture-accent: #b7ece0; --capture-on-accent: #152726;
+  }
+}
+.capturePage * { box-sizing: border-box; }
+.capturePage main { max-width: 50rem; margin: auto; padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom)); }
+.capturePage form { margin: 8vh auto 2rem; max-width: 24rem; }
+.capturePage label { display: block; margin: 1rem 0; }
+.capturePage input:not([hidden]) { display: block; margin-top: .35rem; width: 100%; border: 1px solid var(--capture-line); border-radius: .4rem; padding: .65rem; font: inherit; }
+.capturePage button { border: 1px solid var(--capture-line); background: var(--capture-button); color: inherit; padding: .6rem 1rem; border-radius: .5rem; cursor: pointer; font: inherit; }
+.capturePage video { width: 100%; max-height: 68svh; object-fit: contain; border-radius: .5rem; background: #0e1418; }
+.capturePage video:not([data-ready]) { display: none; }
+.cameraControls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .6rem; padding: 1rem; }
+.capturePage #shutter { color: var(--capture-on-accent); background: var(--capture-accent); padding: .85rem 1.6rem; font-weight: 650; }
+.cameraDestination { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
+.noteChoice { display: flex; align-items: center; gap: .6rem; }
+.noteChoice select { flex: 1; min-width: 0; margin: 0; }
+.capturePage #cameraStatus { color: var(--capture-dim); text-align: center; }
+.capturePage .remember { display: flex; gap: .55rem; align-items: center; }
+.capturePage .remember input { display: inline; width: auto; margin: 0; }
+.capturePage details { margin: .8rem 0; }
+.capturePage summary { cursor: pointer; }
+.capturePage a { color: var(--capture-accent); }
